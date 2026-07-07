@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Announcement | 조철오 & Võ Thị Ngọc Hà</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+      background-color: #fcfdf8;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-cursive {
+      font-family: 'Alex Brush', cursive;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Cultural Gradient Background */
+    .bg-cultural-gradient {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fff1f2 50%, #fdf4ff 100%);
+    }
+
+    /* Traditional Pattern Overlay (Subtle Base) */
+    .bg-pattern {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.2;
+    }
+
+    /* Falling Petals Animation */
+    .petal {
+      position: absolute;
+      background: radial-gradient(circle at 30% 30%, #fbcfe8, #f472b6);
+      border-radius: 50% 0 50% 50%;
+      transform: rotate(45deg);
+      animation: fall linear infinite, sway ease-in-out infinite alternate;
+      z-index: 2; /* Đẩy layer hoa rơi xuống z-index = 2 để nằm dưới nội dung */
+      pointer-events: none;
+      box-shadow: 0 2px 4px rgba(244, 114, 182, 0.2);
+    }
+
+    @keyframes fall {
+      0% {
+        top: -10%;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+      }
+    }
+
+    @keyframes sway {
+      0% {
+        transform: translateX(-30px) rotate(0deg);
+      }
+      100% {
+        transform: translateX(30px) rotate(90deg);
+      }
+    }
+
+    .animate-pulse-slow {
+      animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: .6;
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(5deg);
+      }
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    .floating-element {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .floating-element-delayed {
+      animation: float 7s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    /* Wiggle Animation for Buttons/Icons */
+    @keyframes wiggle {
+      0%, 100% {
+        transform: rotate(-5deg);
+      }
+      50% {
+        transform: rotate(5deg);
+      }
+    }
+
+    .hover-wiggle:hover .icon-wiggle {
+      animation: wiggle 0.4s ease-in-out infinite;
+    }
+
+    .envelope-open {
+      transform: translateY(-100vh);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Red thread path animation */
+    .red-thread {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawThread 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes drawThread {
+      0% {
+        stroke-dashoffset: 1000;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .ease-spring {
+      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* --- 3D BOOK FLIP ANIMATIONS --- */
+    .book-scene {
+      perspective: 2500px;
+    }
+
+    .book-container {
+      transform-style: preserve-3d;
+    }
+
+    .book-leaf {
+      transform-origin: left center;
+      transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1), z-index 0.4s;
+      transform-style: preserve-3d;
+    }
+
+    .book-leaf.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .page-face.back {
+      transform: rotateY(180deg);
+    }
+
+    #leaf-1 {
+      z-index: 20;
+    }
+
+    #leaf-2 {
+      z-index: 10;
+    }
+
+    #leaf-1.flipped {
+      z-index: 10;
+    }
+
+    #leaf-2.flipped {
+      z-index: 20;
+    }
+
+    .page-shadow {
+      transition: opacity 0.8s ease;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 20%);
+    }
+
+    .flipped .front .page-shadow {
+      opacity: 1;
+    }
+
+    .flipped .back .page-shadow {
+      opacity: 0;
+    }
+
+    /* Image Zoom Modal Styles */
+    #image-zoom-modal {
+      transition: opacity 0.3s ease;
+    }
+
+    #zoomed-image {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 92%;
+      max-height: 92vh;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+    }
+
+    .zoom-container {
+      position: relative;
+    }
+  </style>
+</head>
+<body class="text-slate-700 antialiased overflow-hidden h-screen relative select-none" id="body-container"
+      oncontextmenu="return false;" ondragstart="return false;">
+
+<!-- FALLING PETALS OVERLAY (z-index: 2) -->
+<div id="falling-petals" class="fixed inset-0 pointer-events-none overflow-hidden z-[2]"></div>
+
+<!-- GLOBAL ORNATE CORNERS (z-index: 1) -->
+<div class="fixed top-0 left-0 w-20 h-20 sm:w-32 sm:h-32 pointer-events-none z-[1] opacity-60">
+  <svg viewBox="0 0 100 100" fill="none" stroke="#f472b6" stroke-width="1.5">
+    <path d="M0,0 L100,0 C100,0 90,30 50,50 C10,70 0,100 0,100 Z" fill="#fdf2f8" opacity="0.5"/>
+    <path d="M10,10 Q40,10 50,50 T90,90" fill="none"/>
+    <circle cx="20" cy="20" r="3" fill="#fbcfe8"/>
+    <circle cx="40" cy="15" r="2" fill="#fbcfe8"/>
+    <circle cx="15" cy="40" r="2" fill="#fbcfe8"/>
+  </svg>
+</div>
+<div class="fixed bottom-0 right-0 w-20 h-20 sm:w-32 sm:h-32 pointer-events-none z-[1] opacity-60 transform rotate-180">
+  <svg viewBox="0 0 100 100" fill="none" stroke="#7dd3fc" stroke-width="1.5">
+    <path d="M0,0 L100,0 C100,0 90,30 50,50 C10,70 0,100 0,100 Z" fill="#f0f9ff" opacity="0.5"/>
+    <path d="M10,10 Q40,10 50,50 T90,90" fill="none"/>
+    <circle cx="20" cy="20" r="3" fill="#bae6fd"/>
+    <circle cx="40" cy="15" r="2" fill="#bae6fd"/>
+    <circle cx="15" cy="40" r="2" fill="#bae6fd"/>
+  </svg>
+</div>
+
+<!-- SPLASH SCREEN / ENVELOPE -->
+<div id="splash-screen"
+     class="fixed inset-0 z-[100] bg-slate-900/70 backdrop-blur-md flex items-center justify-center transition-all duration-1000 ease-in-out">
+  <div
+    class="relative w-[90%] max-w-md bg-white rounded-t-3xl rounded-b-xl shadow-2xl overflow-hidden text-center p-8 border-b-8 border-red-300">
+    <div class="absolute top-0 left-0 w-full h-12 bg-gradient-to-r from-sky-300 via-pink-200 to-red-300"></div>
+
+    <!-- Decorative Envelope Flower -->
+    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 w-16 h-16 opacity-20">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 10 C60 40, 70 70, 50 90 C30 70, 40 40, 50 10 Z" fill="#f472b6"/>
+        <path d="M50 90 C30 90, 10 70, 15 40 C30 50, 40 60, 50 90 Z" fill="#f9a8d4"/>
+        <path d="M50 90 C70 90, 90 70, 85 40 C70 50, 60 60, 50 90 Z" fill="#f9a8d4"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 pt-10 pb-4 space-y-4 sm:space-y-6">
+      <div class="font-cursive text-4xl sm:text-5xl text-red-400 mb-2">Love Story</div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 font-serif-title tracking-wider">조철오 <span
+        class="text-red-300 mx-1">&</span> Ngọc Hà</h1>
+
+      <p class="text-xs sm:text-sm text-slate-500 italic mt-4" data-vi="Bạn có một lời báo hỷ chưa mở"
+         data-ko="미확인 웨딩 안내장이 있습니다">
+        Bạn có một lời báo hỷ chưa mở
+      </p>
+
+      <button onclick="openInvitation()" class="group relative mt-6 inline-flex items-center justify-center">
+        <div
+          class="absolute inset-0 bg-red-400 rounded-full blur-md opacity-60 group-hover:opacity-100 transition-opacity animate-pulse-slow"></div>
+        <div
+          class="relative bg-gradient-to-r from-red-400 to-pink-500 text-white px-8 py-3 rounded-full font-semibold shadow-xl flex items-center gap-3 transform group-hover:scale-105 transition-all duration-300">
+          <i class="fas fa-heart text-lg"></i>
+          <span data-vi="Mở Lời Báo Hỷ" data-ko="안내장 열기">Mở Lời Báo Hỷ</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="mt-6 flex justify-center items-center gap-2 text-xs">
+      <button onclick="switchLanguage('vi'); event.stopPropagation();" id="env-btn-vi"
+              class="px-3 py-1 rounded-full font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm">
+        Tiếng Việt
+      </button>
+      <button onclick="switchLanguage('ko'); event.stopPropagation();" id="env-btn-ko"
+              class="px-3 py-1 rounded-full font-semibold transition-all duration-300 text-slate-500 bg-slate-100 hover:bg-red-100">
+        한국어
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Language Switcher & Music Controller -->
+<div
+  class="fixed top-4 right-4 z-50 flex flex-col items-end gap-3 opacity-0 pointer-events-none transition-opacity duration-1000"
+  id="floating-controls">
+  <div class="bg-white/90 backdrop-blur-md shadow-lg rounded-full p-1.5 flex items-center gap-1 border border-pink-200">
+    <button onclick="switchLanguage('vi')" id="btn-vi"
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm">
+      VN
+    </button>
+    <button onclick="switchLanguage('ko')" id="btn-ko"
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 text-slate-600 hover:bg-pink-100">
+      KR
+    </button>
+  </div>
+
+  <button id="music-toggle" onclick="toggleMusic()"
+          class="w-10 h-10 bg-white/90 backdrop-blur-md text-red-400 rounded-full shadow-lg border border-pink-200 flex items-center justify-center hover:scale-105 transition-all duration-300">
+    <i id="music-icon" class="fas fa-music"></i>
+  </button>
+</div>
+
+<!-- Hidden Audio Elements -->
+<audio id="audio-vi" loop>
+  <source src="./sound/motdoi.mp3" type="audio/mpeg">
+</audio>
+<audio id="audio-ko" loop>
+  <source src="./sound/perhapslove.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO SECTION -->
+<section
+  class="relative min-h-screen bg-cultural-gradient flex flex-col justify-center items-center px-4 py-16 text-center overflow-hidden">
+  <div class="absolute inset-0 bg-pattern pointer-events-none z-0"></div>
+
+  <!-- Giant Floral Watermarks -->
+  <div class="absolute -left-20 top-20 w-96 h-96 opacity-10 pointer-events-none transform -rotate-12 z-0">
+    <svg viewBox="0 0 100 100" fill="#f472b6">
+      <path d="M50 0 C65 30, 85 50, 100 50 C85 50, 65 70, 50 100 C35 70, 15 50, 0 50 C15 50, 35 30, 50 0 Z"/>
+    </svg>
+  </div>
+  <div class="absolute -right-20 bottom-20 w-96 h-96 opacity-10 pointer-events-none transform rotate-45 z-0">
+    <svg viewBox="0 0 100 100" fill="#38bdf8">
+      <circle cx="50" cy="50" r="40"/>
+      <path d="M50 10 Q70 50 50 90 Q30 50 50 10" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div class="z-10 max-w-2xl mx-auto space-y-6 mt-10 relative">
+
+    <!-- Floral Adorned Header -->
+    <div class="relative inline-block mb-4">
+      <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-8 h-8 text-pink-300 opacity-70"><i
+        class="fas fa-seedling text-xl"></i></div>
+      <div class="inline-block px-8 py-2 rounded-full border border-pink-200 bg-white/60 backdrop-blur-md">
+        <h2 class="font-cinzel tracking-widest text-xs sm:text-sm text-pink-600 uppercase font-semibold"
+            data-vi="Sắp diễn ra" data-ko="다가오는 날">Sắp diễn ra</h2>
+      </div>
+      <div class="absolute -right-10 top-1/2 -translate-y-1/2 w-8 h-8 text-sky-300 opacity-70 transform scale-x-[-1]"><i
+        class="fas fa-seedling text-xl"></i></div>
+    </div>
+
+    <div class="py-6 sm:py-8 space-y-4 relative">
+      <div class="space-y-1">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-slate-800 font-serif-title">조철오</h1>
+        <p class="text-sm text-sky-600 font-medium tracking-wide">(Jo Cheol-oh)</p>
+      </div>
+
+      <!-- Elaborate Red Thread & Floral Center -->
+      <div class="relative flex justify-center items-center h-20 sm:h-24 my-6">
+        <svg class="absolute w-[150%] h-[150%] -left-[25%] -top-[25%] pointer-events-none" viewBox="0 0 300 100">
+          <path class="red-thread" d="M 0 50 Q 75 0 150 50 T 300 50" fill="transparent" stroke="#fca5a5"
+                stroke-width="1.5" stroke-dasharray="5,5"/>
+          <path class="red-thread" d="M 0 50 Q 75 100 150 50 T 300 50" fill="transparent" stroke="#bae6fd"
+                stroke-width="1.5" stroke-dasharray="5,5" animation-delay="1.5s"/>
+        </svg>
+        <div
+          class="relative w-12 h-12 sm:w-14 sm:h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center z-10 shadow-[0_0_20px_rgba(244,114,182,0.4)] border-2 border-pink-200 text-red-500">
+          <i class="fas fa-heart animate-pulse text-xl sm:text-2xl"></i>
+          <!-- Small floral accents on the heart circle -->
+          <i
+            class="fas fa-leaf absolute -left-3 top-1/2 -translate-y-1/2 text-pink-300 text-[10px] sm:text-xs transform -rotate-45"></i>
+          <i
+            class="fas fa-leaf absolute -right-3 top-1/2 -translate-y-1/2 text-sky-300 text-[10px] sm:text-xs transform rotate-45 scale-x-[-1]"></i>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-slate-800 font-serif-title">Võ Thị Ngọc
+          Hà</h1>
+        <p class="text-sm text-red-500 font-medium tracking-wide">(Vo Thi Ngoc Ha)</p>
+      </div>
+    </div>
+
+    <p class="font-cursive text-4xl sm:text-5xl text-red-500/90 my-4 tracking-wide drop-shadow-sm"
+       data-vi="Tình Yêu Đơm Hoa" data-ko="꽃피는 사랑">
+      Tình Yêu Đơm Hoa
+    </p>
+
+    <!-- The Promise Card with Floral Borders -->
+    <div
+      class="bg-white/85 backdrop-blur-md rounded-3xl p-8 shadow-xl max-w-md mx-auto border border-pink-100 space-y-4 mt-12 relative overflow-hidden group">
+      <!-- Decorative Corners in Card -->
+      <div class="absolute top-0 left-0 w-16 h-16 opacity-30 pointer-events-none">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#f472b6" stroke-width="2">
+          <path d="M0,0 L100,0 C100,0 50,50 0,100 Z" fill="#fdf2f8"/>
+        </svg>
+      </div>
+      <div class="absolute bottom-0 right-0 w-16 h-16 opacity-30 pointer-events-none transform rotate-180">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#7dd3fc" stroke-width="2">
+          <path d="M0,0 L100,0 C100,0 50,50 0,100 Z" fill="#f0f9ff"/>
+        </svg>
+      </div>
+
+      <i class="fas fa-ring text-3xl text-yellow-500/80 mb-2 block relative z-10"></i>
+      <h3 class="text-xl font-bold text-slate-800 font-serif-title relative z-10"
+          data-vi="Chúng tôi chuẩn bị về chung một nhà" data-ko="우리 하나가 되려 합니다">Chúng tôi chuẩn bị về chung một nhà</h3>
+      <div class="w-16 h-[2px] bg-gradient-to-r from-pink-300 to-sky-300 mx-auto relative z-10"></div>
+      <p class="text-sm text-slate-600 leading-relaxed relative z-10"
+         data-vi="Một chặng đường mới đang mở ra. Tình yêu vượt qua khoảng cách địa lý và văn hoá để hoà làm một."
+         data-ko="새로운 여정이 시작됩니다. 지리적, 문화적 거리를 넘어 사랑으로 하나가 되었습니다.">
+        Một chặng đường mới đang mở ra. Tình yêu vượt qua khoảng cách địa lý và văn hoá để hoà làm một.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 text-slate-400 z-10">
+    <span class="text-[10px] tracking-widest uppercase font-semibold" data-vi="Câu chuyện của chúng tôi"
+          data-ko="우리의 이야기">Câu chuyện của chúng tôi</span>
+    <i class="fas fa-chevron-down animate-bounce text-xs text-red-400 mt-1"></i>
+  </div>
+</section>
+
+<!-- CULTURAL HARMONY SECTION -->
+<section class="py-24 bg-white relative overflow-hidden">
+
+  <!-- Subtle Vine Background connecting sections -->
+  <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.03]" preserveAspectRatio="none">
+    <path d="M 0 100 Q 250 300 500 100 T 1000 100 T 1500 100" fill="none" stroke="#000" stroke-width="10"/>
+    <path d="M 0 500 Q 250 700 500 500 T 1000 500 T 1500 500" fill="none" stroke="#000" stroke-width="10"/>
+  </svg>
+
+  <div class="max-w-5xl mx-auto px-4 relative z-10">
+    <div class="text-center mb-16 space-y-4">
+      <h3 class="font-serif-title text-3xl md:text-4xl font-bold text-slate-800" data-vi="Sự Giao Thoa Tuyệt Đẹp"
+          data-ko="아름다운 조화">Sự Giao Thoa Tuyệt Đẹp</h3>
+      <p class="text-slate-500 font-medium max-w-2xl mx-auto"
+         data-vi="Hai nét đẹp văn hoá hoà quyện, tạo nên một bức tranh tình yêu trọn vẹn và ý nghĩa."
+         data-ko="두 문화의 아름다움이 어우러져, 온전하고 의미 있는 사랑의 그림을 완성합니다.">Hai nét đẹp văn hoá hoà quyện, tạo nên một bức tranh tình
+        yêu trọn vẹn và ý nghĩa.</p>
+
+      <!-- Decorative Divider -->
+      <div class="flex justify-center items-center gap-4">
+        <div class="w-16 h-[1px] bg-pink-200"></div>
+        <i class="fas fa-fan text-pink-300"></i>
+        <i class="fas fa-circle text-[6px] text-slate-300"></i>
+        <i class="fab fa-pagelines text-sky-300"></i>
+        <div class="w-16 h-[1px] bg-sky-200"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-4 relative">
+
+      <!-- Vietnam Motif (Lotus & Dong Son Drum) -->
+      <div
+        class="w-full md:w-2/5 bg-gradient-to-br from-red-50 to-pink-50/50 rounded-[2rem] p-8 text-center border border-pink-100 shadow-sm relative overflow-hidden z-10 hover:-translate-y-2 transition-transform duration-500 group">
+
+        <!-- Dong Son Drum Watermark (Stylized Geometric) -->
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none flex items-center justify-center">
+          <svg viewBox="0 0 200 200"
+               class="w-64 h-64 transform group-hover:rotate-12 transition-transform duration-1000">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="5 5"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#000" stroke-width="2"/>
+            <path
+              d="M100 30 L115 65 L150 50 L125 80 L160 100 L125 120 L150 150 L115 135 L100 170 L85 135 L50 150 L75 120 L40 100 L75 80 L50 50 L85 65 Z"
+              fill="#000"/>
+          </svg>
+        </div>
+
+        <!-- SVG Lotus Silhouette -->
+        <div class="w-24 h-24 mx-auto mb-6 opacity-90 relative z-10">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+            <path d="M50 10 C60 40, 70 70, 50 90 C30 70, 40 40, 50 10 Z" fill="#f472b6"/>
+            <path d="M50 90 C30 90, 10 70, 15 40 C30 50, 40 60, 50 90 Z" fill="#f9a8d4"/>
+            <path d="M45 90 C25 90, 5 60, 5 45 C20 40, 35 60, 45 90 Z" fill="#fbcfe8"/>
+            <path d="M50 90 C70 90, 90 70, 85 40 C70 50, 60 60, 50 90 Z" fill="#f9a8d4"/>
+            <path d="M55 90 C75 90, 95 60, 95 45 C80 40, 65 60, 55 90 Z" fill="#fbcfe8"/>
+          </svg>
+        </div>
+        <h4 class="font-serif-title text-2xl font-bold text-red-800 mb-2 relative z-10" data-vi="Hoa Sen - Việt Nam"
+            data-ko="연꽃 - 베트남">Hoa Sen - Việt Nam</h4>
+        <div class="w-8 h-[1px] bg-red-300 mx-auto mb-3"></div>
+      </div>
+
+      <!-- Connecting Element -->
+      <div class="w-full md:w-1/5 flex justify-center items-center py-4 md:py-0 z-20">
+        <div class="relative w-16 h-16 flex items-center justify-center group">
+          <div
+            class="absolute w-full h-[2px] bg-gradient-to-r from-pink-300 to-sky-300 hidden md:block group-hover:scale-150 transition-transform"></div>
+          <div class="absolute h-full w-[2px] bg-gradient-to-b from-pink-300 to-sky-300 block md:hidden"></div>
+          <div
+            class="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-slate-100 shadow-xl z-10 text-xl text-yellow-500 relative">
+            <i class="fas fa-infinity animate-pulse"></i>
+            <div class="absolute inset-0 rounded-full border-2 border-pink-200 animate-ping opacity-20"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Korea Motif (Mugunghwa & Dancheong) -->
+      <div
+        class="w-full md:w-2/5 bg-gradient-to-br from-sky-50 to-blue-50/50 rounded-[2rem] p-8 text-center border border-sky-100 shadow-sm relative overflow-hidden z-10 hover:-translate-y-2 transition-transform duration-500 group">
+
+        <!-- Traditional Korean Lattice Watermark -->
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full"
+               style="background-image: repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 15px), repeating-linear-gradient(-45deg, #000 0, #000 2px, transparent 2px, transparent 15px);">
+          </svg>
+        </div>
+
+        <!-- SVG Mugunghwa Silhouette -->
+        <div class="w-24 h-24 mx-auto mb-6 opacity-90 relative z-10">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+            <circle cx="50" cy="30" r="20" fill="#bae6fd"/>
+            <circle cx="70" cy="45" r="20" fill="#7dd3fc"/>
+            <circle cx="65" cy="70" r="20" fill="#38bdf8"/>
+            <circle cx="35" cy="70" r="20" fill="#7dd3fc"/>
+            <circle cx="30" cy="45" r="20" fill="#bae6fd"/>
+            <circle cx="50" cy="50" r="8" fill="#ef4444"/>
+            <line x1="50" y1="50" x2="50" y2="40" stroke="#facc15" stroke-width="2"/>
+            <circle cx="50" cy="38" r="2" fill="#facc15"/>
+          </svg>
+        </div>
+        <h4 class="font-serif-title text-2xl font-bold text-sky-800 mb-2 relative z-10" data-vi="Mộc Cận - Hàn Quốc"
+            data-ko="무궁화 - 대한민국">Mộc Cận - Hàn Quốc</h4>
+        <div class="w-8 h-[1px] bg-sky-300 mx-auto mb-3"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GROOM & BRIDE FAMILY INFO SECTION -->
+<section class="py-20 px-4 bg-slate-50 relative overflow-hidden">
+
+  <!-- Subtle Floral Branch Overlays -->
+  <div class="absolute top-0 left-0 w-48 h-48 opacity-10 pointer-events-none transform -rotate-12">
+    <i class="fab fa-pagelines text-9xl text-slate-800"></i>
+  </div>
+  <div class="absolute bottom-0 right-0 w-48 h-48 opacity-10 pointer-events-none transform rotate-180">
+    <i class="fab fa-pagelines text-9xl text-slate-800"></i>
+  </div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-center mb-16 space-y-2">
+      <h3 class="font-serif-title text-3xl font-bold text-slate-800" data-vi="Hai Gia Đình Gắn Kết" data-ko="두 가족의 결합">
+        Hai Gia Đình Gắn Kết</h3>
+      <div class="flex justify-center items-center gap-2">
+        <div class="w-12 h-[1px] bg-sky-300"></div>
+        <i class="fas fa-leaf text-slate-300 text-xs"></i>
+        <div class="w-12 h-[1px] bg-pink-300"></div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 md:gap-8 items-stretch">
+      <!-- Groom Box -->
+      <div
+        class="bg-white p-8 rounded-[2rem] border border-sky-100 flex flex-col justify-between text-center shadow-lg shadow-sky-100/50 relative overflow-hidden">
+        <!-- Korean Maedeup (Knot) Motif in Corner -->
+        <div class="absolute top-4 right-4 text-sky-200/50 text-4xl pointer-events-none">
+          <i class="fab fa-dyalog"></i>
+        </div>
+
+        <div class="space-y-4 relative z-10">
+          <div
+            class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto text-sky-600 text-xl border border-sky-200">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-widest" data-vi="BÊN CHÚ RỂ" data-ko="신랑측">BÊN CHÚ RỂ</span>
+            <h4 class="text-2xl font-bold text-slate-800 font-serif-title mt-2">조철오</h4>
+            <p class="text-xs text-slate-500 font-medium italic">(Phiên âm: Jo Cheol-oh)</p>
+            <p
+              class="text-xs text-sky-700 font-medium bg-sky-50 inline-block px-3 py-1 rounded-full mt-2 border border-sky-100"
+              data-vi="Đến từ: Busan, Hàn Quốc" data-ko="출신지: 대한민국 부산">Đến từ: Busan, Hàn Quốc</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-dashed border-sky-200 space-y-3 relative z-10">
+          <div class="flex justify-center items-baseline gap-2 text-sm text-slate-600">
+            <span data-vi="Con trai của Cha:" data-ko="아버님:">Con trai của Cha:</span>
+            <span class="font-bold text-slate-800 text-base">조점형</span>
+          </div>
+          <p class="text-xs text-slate-400 italic">(Phiên âm Cha: Jo Jeom-hyeong)</p>
+        </div>
+      </div>
+
+      <!-- Bride Box -->
+      <div
+        class="bg-white p-8 rounded-[2rem] border border-red-100 flex flex-col justify-between text-center shadow-lg shadow-red-100/50 relative overflow-hidden">
+        <!-- Vietnamese Lotus Motif in Corner -->
+        <div class="absolute top-4 left-4 text-pink-200/50 text-4xl pointer-events-none">
+          <i class="fab fa-canadian-maple-leaf transform rotate-90"></i>
+        </div>
+
+        <div class="space-y-4 relative z-10">
+          <div
+            class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto text-red-500 text-xl border border-red-200">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-red-600 uppercase tracking-widest" data-vi="BÊN CÔ DÂU" data-ko="신부측">BÊN CÔ DÂU</span>
+            <h4 class="text-2xl font-bold text-slate-800 font-serif-title mt-2">Võ Thị Ngọc Hà</h4>
+            <p
+              class="text-xs text-red-700 font-medium bg-red-50 inline-block px-3 py-1 rounded-full mt-2 border border-red-100"
+              data-vi="Đến từ: Việt Nam" data-ko="출신지: 베트남">Đến từ: Việt Nam</p>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-dashed border-red-200 space-y-3 relative z-10">
+          <div class="flex justify-center items-baseline gap-2 text-sm text-slate-600">
+            <span data-vi="Con gái của Mẹ:" data-ko="어머님:">Con gái của Mẹ:</span>
+            <span class="font-bold text-slate-800 text-base">Hà Thị Kiền</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWAITING THE DAY -->
+<section class="py-24 bg-white px-4 relative overflow-hidden">
+
+  <!-- Floating background petals for this section -->
+  <i
+    class="fas fa-seedling absolute top-10 left-[20%] text-3xl text-pink-100/60 transform rotate-45 floating-element"></i>
+  <i
+    class="fas fa-seedling absolute bottom-10 right-[20%] text-4xl text-sky-100/60 transform -rotate-12 floating-element-delayed"></i>
+
+  <div class="max-w-3xl mx-auto text-center space-y-8 relative z-10">
+    <div
+      class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-100 to-yellow-50 text-yellow-600 mb-2 shadow-[0_0_15px_rgba(250,204,21,0.3)] border border-yellow-200">
+      <i class="far fa-envelope-open text-2xl"></i>
+    </div>
+
+    <h3 class="font-serif-title text-3xl md:text-4xl font-bold text-slate-800 leading-tight"
+        data-vi="Sự Chờ Đợi Ngọt Ngào" data-ko="달콤한 기다림">
+      Sự Chờ Đợi Ngọt Ngào
+    </h3>
+
+    <div
+      class="bg-gradient-to-br from-slate-50 to-white rounded-3xl p-8 md:p-12 border border-pink-100/50 shadow-inner space-y-6 relative">
+      <i class="fas fa-quote-left absolute top-6 left-6 text-pink-100 text-3xl"></i>
+      <i class="fas fa-quote-right absolute bottom-6 right-6 text-sky-100 text-3xl"></i>
+
+      <p class="text-slate-600 leading-relaxed text-lg font-medium relative z-10"
+         data-vi="Chúng tôi đang nâng niu và chăm chút cho từng chi tiết nhỏ nhất để chuẩn bị cho ngày trọng đại của cuộc đời mình."
+         data-ko="저희 생애 가장 소중한 날을 위해 작은 것 하나까지 정성껏 준비하고 있습니다.">
+        Chúng tôi đang nâng niu và chăm chút cho từng chi tiết nhỏ nhất để chuẩn bị cho ngày trọng đại của cuộc đời
+        mình.
+      </p>
+
+      <p class="text-slate-500 text-sm leading-relaxed relative z-10"
+         data-vi="Chính vì mong muốn mang lại một trải nghiệm tuyệt vời và trọn vẹn nhất, thông tin chi tiết về thời gian và địa điểm tổ chức hôn lễ sẽ sớm được chúng tôi trân trọng gửi đến quý vị trong thời gian tới."
+         data-ko="가장 완벽하고 아름다운 순간을 선사하기 위해 노력하고 있습니다. 예식의 정확한 날짜와 장소는 확정되는 대로 귀하께 정중히 안내해 드리겠습니다.">
+        Chính vì mong muốn mang lại một trải nghiệm tuyệt vời và trọn vẹn nhất, thông tin chi tiết về thời gian và địa
+        điểm tổ chức hôn lễ sẽ sớm được chúng tôi trân trọng gửi đến quý vị trong thời gian tới.
+      </p>
+
+      <div class="pt-6 border-t border-slate-100 flex justify-center gap-4 text-pink-300">
+        <i class="fas fa-fan"></i>
+        <i class="fas fa-heart text-red-300"></i>
+        <i class="fab fa-pagelines text-sky-300"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY PREVIEW - REDESIGNED -->
+<section class="py-24 bg-cultural-gradient px-4 text-center border-t border-white/50 relative overflow-hidden">
+
+  <!-- Subtle Decorative background elements -->
+  <div class="absolute top-10 left-10 w-32 h-32 opacity-20 pointer-events-none transform -rotate-12 animate-pulse-slow">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#f472b6" stroke-width="2">
+      <path d="M50 0 C65 30, 85 50, 100 50 C85 50, 65 70, 50 100 C35 70, 15 50, 0 50 C15 50, 35 30, 50 0 Z"
+            fill="#fbcfe8" opacity="0.3"/>
+    </svg>
+  </div>
+  <div
+    class="absolute bottom-10 right-10 w-32 h-32 opacity-20 pointer-events-none transform rotate-12 animate-pulse-slow"
+    style="animation-delay: 1s;">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#7dd3fc" stroke-width="2">
+      <path d="M50 0 C65 30, 85 50, 100 50 C85 50, 65 70, 50 100 C35 70, 15 50, 0 50 C15 50, 35 30, 50 0 Z"
+            fill="#bae6fd" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="max-w-5xl mx-auto space-y-12 relative z-10">
+    <div class="space-y-2">
+      <h3 class="font-serif-title text-3xl md:text-4xl font-bold text-slate-800" data-vi="Album Kỷ Niệm"
+          data-ko="추억 앨범">Album Kỷ Niệm</h3>
+      <div class="flex justify-center items-center gap-2">
+        <div class="w-20 h-[3px] bg-gradient-to-r from-sky-300 via-pink-300 to-red-300 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- 2 Large Image Previews (Polaroid Style) -->
+    <div class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-16 py-6 perspective-1000">
+
+      <!-- Image 1 -->
+      <div
+        class="relative w-[80%] max-w-[320px] md:max-w-sm aspect-[3/4] bg-white p-3 sm:p-4 rounded-xl shadow-[0_15px_40px_-15px_rgba(0,0,0,0.2)] transform -rotate-6 hover:rotate-0 hover:scale-105 transition-all duration-500 group">
+        <!-- Decorative pin -->
+        <div
+          class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-red-400/90 rounded-full shadow-md z-30 flex items-center justify-center border-2 border-white/80 backdrop-blur-sm">
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+        </div>
+        <!-- Stack effect behind -->
+        <div
+          class="absolute inset-0 bg-pink-50 rounded-xl -z-10 transform -translate-x-3 translate-y-4 border border-pink-100 shadow-sm"></div>
+
+        <div
+          class="w-full h-[calc(100%-3rem)] overflow-hidden bg-slate-200 relative mb-2 rounded border border-slate-100">
+          <img src="./img/img1.jpg" alt="Preview 1"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <p class="text-center font-cursive text-2xl text-red-500/90 mt-3" data-vi="Ngày Hạnh Phúc" data-ko="행복한 날">Ngày
+          Hạnh Phúc</p>
+      </div>
+
+      <!-- Image 2 -->
+      <div
+        class="relative w-[80%] max-w-[320px] md:max-w-sm aspect-[3/4] bg-white p-3 sm:p-4 rounded-xl shadow-[0_15px_40px_-15px_rgba(0,0,0,0.2)] transform rotate-6 hover:rotate-0 hover:scale-105 transition-all duration-500 group mt-6 md:mt-0">
+        <!-- Decorative pin -->
+        <div
+          class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-sky-400/90 rounded-full shadow-md z-30 flex items-center justify-center border-2 border-white/80 backdrop-blur-sm">
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+        </div>
+        <!-- Stack effect behind -->
+        <div
+          class="absolute inset-0 bg-sky-50 rounded-xl -z-10 transform translate-x-3 translate-y-4 border border-sky-100 shadow-sm"></div>
+
+        <div
+          class="w-full h-[calc(100%-3rem)] overflow-hidden bg-slate-200 relative mb-2 rounded border border-slate-100">
+          <img src="./img/img2.jpg" alt="Preview 2"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        </div>
+        <p class="text-center font-cursive text-2xl text-sky-600/90 mt-3" data-vi="Tình Yêu" data-ko="사랑">Tình Yêu</p>
+      </div>
+
+    </div>
+
+    <!-- Attention Grabber & Button Container -->
+    <div class="relative inline-block mt-8 pt-10">
+
+      <!-- Bouncing Attention Indicator -->
+      <div
+        class="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce z-20 pointer-events-none drop-shadow-sm">
+        <span
+          class="bg-gradient-to-r from-pink-400 to-red-400 text-white text-xs font-bold uppercase tracking-widest px-5 py-1.5 rounded-full shadow-md mb-2 whitespace-nowrap"
+          data-vi="Khám phá toàn bộ ảnh" data-ko="모든 사진 보기">Khám phá toàn bộ ảnh</span>
+        <i class="fas fa-arrow-down text-red-400 text-xl"></i>
+      </div>
+
+      <!-- Album Button (Now with wiggle hover effect) -->
+      <button onclick="openAlbum()" class="group hover-wiggle relative inline-flex items-center justify-center">
+        <div
+          class="absolute inset-0 bg-white rounded-full blur-md opacity-60 group-hover:opacity-100 transition-opacity animate-pulse-slow"></div>
+        <div
+          class="relative bg-white text-slate-800 px-8 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(244,114,182,0.25)] flex items-center gap-3 transform group-hover:-translate-y-1 group-hover:shadow-[0_15px_35px_rgba(244,114,182,0.4)] transition-all duration-300 border border-pink-100 hover:text-red-500 overflow-hidden">
+
+          <!-- Shine effect over button -->
+          <div
+            class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent group-hover:animate-[shimmer_1.5s_infinite] skew-x-12 z-10"></div>
+
+          <i class="fas fa-book-open text-xl text-red-400 icon-wiggle relative z-20"></i>
+          <span class="text-lg tracking-wide font-serif-title relative z-20" data-vi="Xem Trọn Vẹn Cuốn Sổ"
+                data-ko="사진첩 전체 보기">Xem Trọn Vẹn Cuốn Sổ</span>
+        </div>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- Add Shimmer Keyframe in inline style for button -->
+<style>
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+</style>
+
+<!-- FOOTER -->
+<footer class="py-10 bg-slate-900 text-center text-slate-400 text-xs tracking-wider space-y-2 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 1px, transparent 10px);"></div>
+  <div class="flex justify-center items-center gap-4 text-slate-600 mb-4 relative z-10">
+    <i class="fab fa-pagelines text-lg"></i>
+    <i class="fas fa-heart text-red-900 text-xl"></i>
+    <i class="fas fa-fan text-lg"></i>
+  </div>
+  <p class="relative z-10">© 2026 조철오 & Võ Thị Ngọc Hà.</p>
+  <p class="relative z-10" data-vi="Trân trọng tình cảm của mọi người." data-ko="여러분의 따뜻한 마음에 감사드립니다.">Trân trọng tình
+    cảm của mọi người.</p>
+</footer>
+
+<!-- PHOTO ALBUM MODAL (3D BOOK - 2 PICS PER PAGE) -->
+<div id="album-modal"
+     class="fixed inset-0 z-[150] hidden bg-slate-900/85 backdrop-blur-md flex-col items-center justify-center p-2 md:p-8 opacity-0 transition-opacity duration-300">
+
+  <div
+    class="relative w-full max-w-6xl h-[85vh] bg-transparent flex flex-col transform scale-95 opacity-0 transition-all duration-500 ease-spring book-scene"
+    id="album-container">
+
+    <!-- Close Button (X) Only -->
+    <button onclick="closeAlbum()"
+            class="absolute -top-10 md:top-4 right-0 md:-right-12 z-50 w-10 h-10 bg-white/10 hover:bg-white/30 border border-white/20 rounded-full text-white flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm shadow-lg">
+      <i class="fas fa-times text-xl"></i>
+    </button>
+
+    <!-- Instruction overlay -->
+    <div
+      class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white/10 text-white/90 px-4 py-1.5 rounded-full text-xs z-40 pointer-events-none backdrop-blur-sm border border-white/10 tracking-widest uppercase shadow-md"
+      data-vi="Vuốt hoặc click 2 bên để lật trang" data-ko="클릭하거나 스와이프하여 페이지 넘기기">
+      Vuốt hoặc click 2 bên để lật trang
+    </div>
+
+    <!-- 3D Book Wrapper -->
+    <div id="album-track" class="w-full h-full flex items-center justify-center cursor-pointer">
+      <div
+        class="book-container relative w-[96%] md:w-full aspect-[4/5] sm:aspect-square lg:aspect-[1.4/1] max-h-[75vh] lg:max-h-[85vh] bg-[#f8f9fa] shadow-[0_30px_60px_rgba(0,0,0,0.6)] rounded-sm ring-1 ring-black/20 max-w-5xl mx-auto">
+
+        <!-- Book Spine Shadows -->
+        <div
+          class="absolute left-1/2 top-0 bottom-0 w-8 sm:w-16 -translate-x-1/2 bg-gradient-to-r from-transparent via-slate-500/20 to-transparent z-0 pointer-events-none"></div>
+        <div
+          class="absolute left-1/2 top-0 bottom-0 w-[1px] sm:w-[2px] bg-slate-300 z-30 pointer-events-none shadow-[0_0_15px_rgba(0,0,0,0.4)]"></div>
+
+        <!-- STATIC BASE LEFT PAGE (Spread 1 Left - Page 1) -->
+        <div
+          class="absolute left-0 top-0 bottom-0 w-1/2 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 border-r border-slate-300 z-0 bg-[#f8f9fa] pattern-dots">
+          <div
+            class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+            onclick="zoomImage(this.querySelector('img'))">
+            <img src="./img/img1.jpg"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+          </div>
+          <div
+            class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+            onclick="zoomImage(this.querySelector('img'))">
+            <img src="./img/img2.jpg"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+          </div>
+        </div>
+
+        <!-- STATIC BASE RIGHT PAGE (Spread 3 Right - Page 6) -->
+        <div
+          class="absolute right-0 top-0 bottom-0 w-1/2 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 z-0 bg-[#f8f9fa] pattern-dots">
+          <div class="absolute inset-0 page-shadow opacity-100 pointer-events-none rotate-180"></div>
+          <div
+            class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+            onclick="zoomImage(this.querySelector('img'))">
+            <img src="./img/img11.jpg"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+          </div>
+          <div
+            class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+            onclick="zoomImage(this.querySelector('img'))">
+            <img src="./img/img12.jpg"
+                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+          </div>
+        </div>
+
+        <!-- LEAF 2 (Middle Spread - Page 4 & 5) -->
+        <div id="leaf-2" class="book-leaf absolute right-0 top-0 bottom-0 w-1/2">
+          <!-- Front (Page 4) -->
+          <div
+            class="page-face front bg-[#f8f9fa] border-l border-slate-300/30 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 z-20">
+            <div class="absolute inset-0 page-shadow opacity-0 pointer-events-none"></div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img7.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img8.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+          </div>
+          <!-- Back (Page 5) -->
+          <div
+            class="page-face back bg-[#f8f9fa] border-r border-slate-300/30 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 z-10 shadow-inner">
+            <div class="absolute inset-0 page-shadow opacity-100 pointer-events-none"></div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img9.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img10.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAF 1 (First Flippable Page - Page 2 & 3) -->
+        <div id="leaf-1" class="book-leaf absolute right-0 top-0 bottom-0 w-1/2">
+          <!-- Front (Page 2) -->
+          <div
+            class="page-face front bg-[#f8f9fa] border-l border-slate-300/30 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 z-20 shadow-[inset_2px_0_5px_rgba(0,0,0,0.05)]">
+            <div class="absolute inset-0 page-shadow opacity-0 pointer-events-none"></div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img3.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img4.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+          </div>
+          <!-- Back (Page 3) -->
+          <div
+            class="page-face back bg-[#f8f9fa] border-r border-slate-300/30 p-3 sm:p-5 md:p-8 lg:p-12 flex flex-col justify-center gap-3 sm:gap-5 md:gap-8 z-10 shadow-inner">
+            <div class="absolute inset-0 page-shadow opacity-100 pointer-events-none"></div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img5.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+            <div
+              class="w-full aspect-[4/5] sm:aspect-square bg-slate-200 shadow-md rounded-sm sm:rounded-lg overflow-hidden border-[3px] sm:border-[6px] md:border-[8px] border-white relative group mx-auto cursor-pointer"
+              onclick="zoomImage(this.querySelector('img'))">
+              <img src="./img/img6.jpg"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Indicator dots -->
+    <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-40" id="album-dots"></div>
+  </div>
+</div>
+
+<!-- IMAGE ZOOM MODAL (z-index cao hơn album) -->
+<div id="image-zoom-modal"
+     class="fixed inset-0 z-[200] hidden bg-black/95 flex items-center justify-center p-4">
+  <div class="zoom-container relative w-full h-full flex items-center justify-center">
+    <!-- Close Button -->
+    <button onclick="closeZoom()"
+            class="absolute top-6 right-6 z-10 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center text-4xl leading-none transition-all backdrop-blur-md shadow-xl">
+      ×
+    </button>
+
+    <!-- Zoomed Image -->
+    <img id="zoomed-image"
+         class="max-w-[92%] max-h-[92vh] object-contain rounded-lg cursor-zoom-out"
+         onclick="closeZoom()"
+         alt="Zoomed wedding photo">
+  </div>
+</div>
+
+<script>
+  let currentLang = 'vi';
+  let isMusicPlaying = false;
+
+  const audioVi = document.getElementById('audio-vi');
+  const audioKo = document.getElementById('audio-ko');
+  const musicIcon = document.getElementById('music-icon');
+  const musicToggleBtn = document.getElementById('music-toggle');
+
+  audioVi.volume = 0.5;
+  audioKo.volume = 0.5;
+
+  // Generate Falling Petals dynamically
+  function createPetals() {
+    const container = document.getElementById('falling-petals');
+    const numPetals = 35; // Rich amount of petals
+    for (let i = 0; i < numPetals; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+
+      // Randomize attributes for natural look
+      const size = Math.random() * 12 + 8; // 8px to 20px
+      const left = Math.random() * 100;
+      const animDurationFall = Math.random() * 5 + 6; // 6s to 11s fall
+      const animDurationSway = Math.random() * 2 + 2; // 2s to 4s sway
+      const animDelay = Math.random() * 10;
+      const opacity = Math.random() * 0.6 + 0.2;
+
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size}px`;
+      petal.style.left = `${left}%`;
+      petal.style.opacity = opacity;
+      petal.style.animationDuration = `${animDurationFall}s, ${animDurationSway}s`;
+      petal.style.animationDelay = `${animDelay}s, 0s`;
+
+      // Random color variations (Lotus vs Sakura)
+      if (Math.random() > 0.5) {
+        petal.style.background = 'radial-gradient(circle at 30% 30%, #fbcfe8, #f472b6)'; // Pink
+      } else {
+        petal.style.background = 'radial-gradient(circle at 30% 30%, #e0f2fe, #bae6fd)'; // Light blue
+      }
+
+      container.appendChild(petal);
+    }
+  }
+
+  // Initialize petals on load
+  window.onload = function () {
+    createPetals();
+  };
+
+  function openInvitation() {
+    const splashScreen = document.getElementById('splash-screen');
+    const bodyContainer = document.getElementById('body-container');
+    const floatingControls = document.getElementById('floating-controls');
+
+    splashScreen.classList.add('envelope-open');
+
+    setTimeout(() => {
+      bodyContainer.classList.remove('overflow-hidden');
+      bodyContainer.classList.remove('h-screen');
+      splashScreen.style.display = 'none';
+      floatingControls.classList.remove('opacity-0', 'pointer-events-none');
+    }, 800);
+
+    if (currentLang === 'vi') {
+      audioVi.play().catch(e => console.log("Autoplay prevented"));
+    } else {
+      audioKo.play().catch(e => console.log("Autoplay prevented"));
+    }
+
+    musicIcon.classList.add('fa-spin');
+    musicToggleBtn.classList.remove('text-red-400');
+    musicToggleBtn.classList.add('text-red-500');
+    isMusicPlaying = true;
+  }
+
+  function switchLanguage(lang) {
+    currentLang = lang;
+    const btnVi = document.getElementById('btn-vi');
+    const btnKo = document.getElementById('btn-ko');
+    const envBtnVi = document.getElementById('env-btn-vi');
+    const envBtnKo = document.getElementById('env-btn-ko');
+
+    if (lang === 'vi') {
+      btnVi.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm";
+      btnKo.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 text-slate-600 hover:bg-pink-100";
+      if (envBtnVi) envBtnVi.className = "px-3 py-1 rounded-full font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm";
+      if (envBtnKo) envBtnKo.className = "px-3 py-1 rounded-full font-semibold transition-all duration-300 text-slate-500 bg-slate-100 hover:bg-red-100";
+      document.documentElement.lang = 'vi';
+    } else {
+      btnKo.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm";
+      btnVi.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-300 text-slate-600 hover:bg-sky-100";
+      if (envBtnKo) envBtnKo.className = "px-3 py-1 rounded-full font-semibold transition-all duration-300 bg-red-500 text-white shadow-sm";
+      if (envBtnVi) envBtnVi.className = "px-3 py-1 rounded-full font-semibold transition-all duration-300 text-slate-500 bg-slate-100 hover:bg-sky-100";
+      document.documentElement.lang = 'ko';
+    }
+
+    const elements = document.querySelectorAll('[data-vi]');
+    elements.forEach(el => {
+      if (lang === 'vi') {
+        el.textContent = el.getAttribute('data-vi');
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = el.getAttribute('data-vi');
+      } else {
+        el.textContent = el.getAttribute('data-ko');
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = el.getAttribute('data-ko');
+      }
+    });
+
+    if (isMusicPlaying) {
+      audioVi.pause();
+      audioKo.pause();
+      if (lang === 'vi') {
+        audioVi.play().catch(e => console.log("Blocked"));
+      } else {
+        audioKo.play().catch(e => console.log("Blocked"));
+      }
+    }
+  }
+
+  function toggleMusic() {
+    if (isMusicPlaying) {
+      audioVi.pause();
+      audioKo.pause();
+      musicIcon.classList.remove('fa-spin');
+      musicToggleBtn.classList.remove('text-red-500');
+      musicToggleBtn.classList.add('text-red-400');
+      isMusicPlaying = false;
+    } else {
+      if (currentLang === 'vi') {
+        audioVi.play();
+      } else {
+        audioKo.play();
+      }
+      musicIcon.classList.add('fa-spin');
+      musicToggleBtn.classList.remove('text-red-400');
+      musicToggleBtn.classList.add('text-red-500');
+      isMusicPlaying = true;
+    }
+  }
+
+  /* --- ALBUM LOGIC (3D PAGE FLIP) --- */
+  const albumModal = document.getElementById('album-modal');
+  const albumContainer = document.getElementById('album-container');
+  const dotsContainer = document.getElementById('album-dots');
+
+  const leaf1 = document.getElementById('leaf-1');
+  const leaf2 = document.getElementById('leaf-2');
+
+  const totalSpreads = 3;
+  let currentSpread = 0;
+
+  // Create Indicator Dots
+  for (let i = 0; i < totalSpreads; i++) {
+    const dot = document.createElement('div');
+    dot.className = `w-2 h-2 rounded-full transition-all duration-300 shadow-md border border-white/20 ${i === 0 ? 'bg-white w-6' : 'bg-white/40'}`;
+    dotsContainer.appendChild(dot);
+  }
+
+  function openAlbum() {
+    albumModal.classList.remove('hidden');
+    albumModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    void albumModal.offsetWidth;
+    albumModal.classList.remove('opacity-0');
+
+    setTimeout(() => {
+      albumContainer.classList.remove('scale-95', 'opacity-0');
+      albumContainer.classList.add('scale-100', 'opacity-100');
+      updateAlbumView();
+    }, 50);
+  }
+
+  function closeAlbum() {
+    albumContainer.classList.remove('scale-100', 'opacity-100');
+    albumContainer.classList.add('scale-95', 'opacity-0');
+
+    setTimeout(() => {
+      albumModal.classList.add('opacity-0');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        albumModal.classList.add('hidden');
+        albumModal.classList.remove('flex');
+        // Reset to first page
+        currentSpread = 0;
+        updateAlbumView();
+      }, 300);
+    }, 300);
+  }
+
+  function nextPhoto(e) {
+    if (e) e.stopPropagation();
+    if (currentSpread < totalSpreads - 1) {
+      currentSpread++;
+      updateAlbumView();
+    }
+  }
+
+  function prevPhoto(e) {
+    if (e) e.stopPropagation();
+    if (currentSpread > 0) {
+      currentSpread--;
+      updateAlbumView();
+    }
+  }
+
+  function updateAlbumView() {
+    // 3D Flip logic based on currentSpread index
+    if (currentSpread === 0) {
+      leaf1.classList.remove('flipped');
+      leaf2.classList.remove('flipped');
+    } else if (currentSpread === 1) {
+      leaf1.classList.add('flipped');
+      leaf2.classList.remove('flipped');
+    } else if (currentSpread === 2) {
+      leaf1.classList.add('flipped');
+      leaf2.classList.add('flipped');
+    }
+
+    // Update Dots
+    const dots = dotsContainer.children;
+    for (let i = 0; i < dots.length; i++) {
+      if (i === currentSpread) {
+        dots[i].className = 'w-6 h-2 rounded-full transition-all duration-300 bg-white shadow-md border border-white/20';
+      } else {
+        dots[i].className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/40 shadow-md border border-white/20';
+      }
+    }
+  }
+
+  // --- Click and Swipe Logic for Book ---
+  const albumTrack = document.getElementById('album-track');
+  let startX = 0;
+  let isDragging = false;
+
+  albumTrack.addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('#image-zoom-modal')) return;
+
+    const rect = albumTrack.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+
+    // Left half = Prev, Right half = Next
+    if (clickX < rect.width / 2) {
+      prevPhoto();
+    } else {
+      nextPhoto();
+    }
+  });
+
+  // Swipe for mobile
+  albumTrack.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+  });
+
+  albumTrack.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+  }, {passive: false});
+
+  albumTrack.addEventListener('touchend', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.changedTouches[0].clientX;
+    const diffX = endX - startX;
+
+    if (diffX > 50) {
+      prevPhoto(); // Swipe Right
+    } else if (diffX < -50) {
+      nextPhoto(); // Swipe Left
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!albumModal.classList.contains('hidden')) {
+      if (e.key === 'ArrowLeft') prevPhoto();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'Escape') {
+        if (!document.getElementById('image-zoom-modal').classList.contains('hidden')) {
+          closeZoom();
+        } else {
+          closeAlbum();
+        }
+      }
+    }
+  });
+
+  /* --- IMAGE ZOOM FUNCTIONALITY --- */
+  let currentZoomedImgSrc = null;
+
+  function zoomImage(imgElement) {
+    const zoomModal = document.getElementById('image-zoom-modal');
+    const zoomedImg = document.getElementById('zoomed-image');
+
+    // Lưu src ảnh
+    currentZoomedImgSrc = imgElement.src;
+    zoomedImg.src = currentZoomedImgSrc;
+
+    // Hiển thị modal
+    zoomModal.classList.remove('hidden');
+    zoomModal.classList.add('flex');
+
+    // Ngăn chặn click lan truyền đến album
+    event.stopPropagation();
+  }
+
+  function closeZoom() {
+    const zoomModal = document.getElementById('image-zoom-modal');
+    zoomModal.classList.add('hidden');
+    zoomModal.classList.remove('flex');
+  }
+
+  // Click outside image to close zoom
+  document.getElementById('image-zoom-modal').addEventListener('click', function(e) {
+    if (e.target.id === 'image-zoom-modal') {
+      closeZoom();
+    }
+  });
+
+  // Initialize
+  switchLanguage('vi');
+</script>
+</body>
+</html>
